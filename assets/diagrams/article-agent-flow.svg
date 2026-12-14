@@ -8,9 +8,9 @@
 <rect x='0.0' y='0.0' width='3316.0' height='2069.3' rx='0' fill='#ffffff' stroke='none' stroke-width='1'/>
 <g>
 <text x='64.0' y='102.0' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='30' fill='#0f172a' font-weight='600' text-anchor='start'>文章预检与生成 Agent · 最终流程与交互图</text>
-<text x='64.0' y='134.0' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='14.2' fill='#5b6673' text-anchor='start'>依据 2026-11-09 最终实现绘制（已移除手动选资料入口）· 未部署 · 未发布 · 图中数值为任务预算/上限</text>
+<text x='64.0' y='134.0' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='14.2' fill='#5b6673' text-anchor='start'>依据最终实现绘制（已移除手动选资料入口）· 已部署到线上 · 图中数值为任务预算/上限</text>
 <text x='3252.0' y='98.0' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='12.6' fill='#8a94a3' text-anchor='end'>源引 GEO · 文章 Agent</text>
-<text x='3252.0' y='118.0' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#8a94a3' text-anchor='end'>图 v1 · 2026-11-09 · 依据最终实现</text>
+<text x='3252.0' y='118.0' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#8a94a3' text-anchor='end'>图 v1 · 依据最终实现</text>
 <rect x='64.0' y='156.0' width='270.5' height='26.0' rx='13' fill='#eff5ff' stroke='none' stroke-width='1'/>
 <text x='77.0' y='173.4' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='12.2' fill='#1d4ed8' font-weight='600' text-anchor='start'>唯一资料入口：全库混合检索 + 预检模型选片</text>
 <rect x='346.5' y='156.0' width='247.7' height='26.0' rx='13' fill='#f5f2ff' stroke='none' stroke-width='1'/>
@@ -396,7 +396,7 @@
 <text x='90.0' y='1778.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.6' fill='#5b6673' text-anchor='start'>预检 3 阶段：检查输入 → 准备资料 → 检查写作条件</text>
 <text x='90.0' y='1797.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.6' fill='#5b6673' text-anchor='start'>生成 6 阶段：准备写作资料 → 规划文章 → 生成文章 → 优化文章 → 选择配图 → 保存草稿</text>
 <text x='90.0' y='1825.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.6' fill='#8a94a3' font-weight='600' text-anchor='start'>读图前先知道</text>
-<text x='90.0' y='1845.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 手动选资料入口已于 2026-11-09 移除；资料只由全库检索 + 预检选片产生。</text>
+<text x='90.0' y='1845.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 手动选资料入口已移除；资料只由全库检索 + 预检选片产生。</text>
 <text x='90.0' y='1864.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 预检结果在生成时可复用（30 分钟快照）；预检本身每次重新准备。</text>
 <text x='90.0' y='1883.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 质量 completed 只表示本轮自动复查未发现需修改项，不是内容验收或发布门禁。</text>
 <text x='1030.0' y='1539.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='15.4' fill='#0f172a' font-weight='600' text-anchor='start'>模型调用与预算（单次生成共享硬上限 8 次）</text>
@@ -443,13 +443,13 @@
 <text x='2030.0' y='1737.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#475569' font-weight='600' text-anchor='start'>其它时限与边界</text>
 <text x='2040.0' y='1757.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 准备快照 30 分钟有效（最多 100 条，按用户隔离）；自动保存防抖 2.5s</text>
 <text x='2040.0' y='1776.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 任务状态 / 准备快照 / 草稿检查点在进程内：单实例，重启丢进行中任务</text>
-<text x='2040.0' y='1795.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 未部署、未发布；不写生产数据；质量 completed 只代表本轮自动复查未发现需修改项</text>
-<text x='2030.0' y='1828.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#475569' font-weight='600' text-anchor='start'>本轮定稿的关键变化（2026-11-09）</text>
+<text x='2040.0' y='1795.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 已部署到线上；不写生产数据；质量 completed 只代表本轮自动复查未发现需修改项</text>
+<text x='2030.0' y='1828.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#475569' font-weight='600' text-anchor='start'>本轮定稿的关键变化</text>
 <text x='2040.0' y='1848.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 资料只来自全库混合检索 + 预检模型选片；候选 ≤60 片、最终 ≤8 片，按篇幅预算裁剪。</text>
 <text x='2040.0' y='1867.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 「仅用所选」或「必引资料」若将来需要，属于显式新模式，需另行设计，不在当前实现内。</text>
 <text x='2030.0' y='1900.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#475569' font-weight='600' text-anchor='start'>验收口径提示</text>
 <text x='2040.0' y='1920.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 完成 / 失败状态只来自服务端任务；界面进度条是展示映射，不代表额外处理。</text>
 <text x='2040.0' y='1939.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='11.4' fill='#5b6673' text-anchor='start'>· 真实内容与页面验收需在最终代码上独立重跑，不能用完成任务或格式通过替代。</text>
-<text x='3252.0' y='2045.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='10.6' fill='#8a94a3' text-anchor='end'>源引 GEO · 文章 Agent · 2026-11-09 · 未部署</text>
+<text x='3252.0' y='2045.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='10.6' fill='#8a94a3' text-anchor='end'>源引 GEO · 文章 Agent · 已部署</text>
 <text x='64.0' y='2045.3' font-family="'PingFang SC','Hiragino Sans GB','Heiti SC','Noto Sans SC',sans-serif" font-size='10.6' fill='#8a94a3' text-anchor='start'>说明：浅色阶段带 = 一个阶段；带内从左到右阅读。虚线框为该步骤已知的异常或降级路径。</text>
 </svg>
