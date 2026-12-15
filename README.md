@@ -210,8 +210,4 @@ flowchart LR
 ## 相关仓库与链接
 
 - [chinese-rose-showcase](https://github.com/zhaolijian/chinese-rose-showcase)：阅记：纸质书笔记助手的产品、架构与止损复盘（上架小程序、内测后止损）
-- [ai-lab](https://github.com/zhaolijian/ai-lab)：AI 应用方法论集：GEO 指标、Agent 评测、OCR 流水线、AI 工作流
-- [yanpei-showcase](https://github.com/zhaolijian/yanpei-showcase)：颜配：AI 肤质检测 App 的工程复盘（完成 MVP、上架过 App Store，后停止推进、无营收）
-- [ProductThinking](https://github.com/zhaolijian/ProductThinking)：产品思考文章与读书笔记
 - 作品集站点：<https://zhaolijian.github.io>
-- GitHub 主页：<https://github.com/zhaolijian>
