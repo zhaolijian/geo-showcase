@@ -94,7 +94,7 @@ AI 生成的文章有一个陷阱：**它们"看起来都还可以"**。语句�
 
 ### 3.3 三个独立视角：盲评、机械检查、逐句复核
 
-1. **两个盲评裁判**：每篇匿名稿 + 题目要求 + 相关参考资料，分别交 `deepseek-v4-pro`（主）与 `deepseek-v4-flash`（副）独立评审；主/副裁判不知道稿件来自改前还是改后，逐条给检查项 pass/fail/unclear + 稿件原句 + 资料原句，另给六维、硬失败与交付判断。
+1. **两个盲评裁判**：每篇匿名稿 + 题目要求 + 相关参考资料，分别交 `deepseek-v4-pro`（主）与 `deepseek-v4-flash`（副）评审；两者同属一个模型家族，只算同源双裁判，不是独立人类双评。主/副裁判不知道稿件来自改前还是改后，逐条给检查项 pass/fail/unclear + 稿件原句 + 资料原句，另给六维、硬失败与交付判断。
 2. **机械检查**：结构合规（标题/多标题/嵌套引用/代码块）、产品篇幅带（简版 500–800、标准 800–1200、深稿 1500–2200）、格式完整（无残句、空列表项、段落以逗号/顿号/分号结尾）、首段直答与首段 ≤180 字（启发式）。
 3. **独立逐句复核**：另起一个不读裁判结果的审阅上下文，逐篇对照资料找**盲评没拦住**的事实、归属、覆盖、格式问题。它比盲评更严格，结论单独列，不把"盲评通过"当作全部通过。
 
@@ -114,10 +114,13 @@ AI 生成的文章有一个陷阱：**它们"看起来都还可以"**。语句�
 
 - [Anthropic：Agent 评测](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)（规则 + 模型 + 人工判断、多次运行、完整轨迹）与[模型评测的统计方法](https://www.anthropic.com/research/statistical-approach-to-model-evals)（题目聚类、配对差与置信区间）；
 - [Microsoft：RAG 评测](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-evaluators/rag-evaluators)（检索与生成分开；groundedness / relevance / completeness）；
+- [RAGAS](https://arxiv.org/abs/2309.15217)（faithfulness：逐 claim 核依据）与 [ALCE](https://arxiv.org/abs/2305.14627)（citation precision / recall）；本轮只借逐句核查粒度，未计算这两项分数；
 - [MT-Bench](https://arxiv.org/abs/2306.05685)（LLM 裁判的 position / verbosity / self-enhancement bias）；
-- [OpenAI Evals](https://github.com/openai/evals) / [HELM](https://arxiv.org/abs/2211.09110)（冻结任务、场景 × 指标、版本化任务与 judge）；
+- [OpenAI Evals](https://github.com/openai/evals)（开源任务与 grader 设计；[托管 Evals 已于 2026-11-30 关停](https://developers.openai.com/api/docs/guides/external-models)，本轮未使用其平台） / [HELM](https://arxiv.org/abs/2211.09110)（场景 × 指标、分面报告；它是持续更新的 living benchmark，不是统一标准）；
 - [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)（GEO 效果是检索→重排→生成/引用多阶段结果；内容质量是必要条件，不是充分条件）；
 - [NIST AI RMF Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)（保留评测记录、核验来源与引用）。
+
+这些材料是方法参照，不是同一套标准，也不构成认证。对应到本轮：固定任务与版本复跑（§3.2）、规则/模型混合 grader 与逐句复核（§3.3）、LLM 裁判偏差探针（§3.4）、未见任务 holdout（§3.2）；没有做人工校准、置信区间或独立人类双评，均在下文局限中保留。
 
 但这一轮是**小样本结项审计**：8 类 × 3 次 = 24，两个裁判同属一个模型家族，没有独立人类双评，没有独立训练/测试划分；改进依据来自主集复核，属于开发集迭代。所以它只能说明这批任务，不是行业基准，也不能外推为总体成功率。
 
@@ -208,8 +211,8 @@ AI 生成的文章有一个陷阱：**它们"看起来都还可以"**。语句�
 
 ## 6. 当前局限（必须写清）
 
-- **小样本**：8 类 × 3 次 = 24；正式门禁 22/24 → 24/24 的差异在 n=24 下不构成统计显著结论，只能说明这批任务。
-- **单一模型家族**：生成与主/副裁判均为 DeepSeek（flash / pro）；存在 self-preference 风险，未做独立人类双评；独立复核也是模型审阅，不是第三方人类。
+- **小样本**：8 类 × 3 次 = 24 篇；24 是产出篇数，不是 24 个独立任务，未报告置信区间；正式门禁 22/24 → 24/24 的差异在 n=24 下不构成统计显著结论，只能说明这批任务。
+- **单一模型家族**：生成 `deepseek-v4-flash`；主评 `deepseek-v4-pro`、副评 `deepseek-v4-flash`；三者同属 DeepSeek 家族，存在 self-preference 风险，未做独立人类双评或人工校准；独立复核也是模型审阅，「独立」仅指另起审阅上下文、不读裁判结果，不是第三方人类。
 - **资料冻结**：主评测不覆盖检索、预检、配图、保存/同步/发布与 UI；不能把主链路结果当作整条产品链路验收。
 - **未测 GEO 效果**：没有发布后 AI 搜索引用/推荐数据；内容质量不等于 GEO 效果。回答"有没有上榜/被引用"仍需按 [05](./05-measure-audit.md) 的三率与小样本原则做实测。
 - **独立复核仍有残余**：主集 T3 三篇角色/专项边界覆盖缺口（两版共有）、T5/T8 两处顺序错误、4 处轻微建议；未见任务 U3 两篇漏明确时限、U4 空章节与 1 处轻微程序口径。已在评测记录中保留，未写成全部通过。
